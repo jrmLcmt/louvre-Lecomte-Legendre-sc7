@@ -1,12 +1,5 @@
 import time
 
-detective = {
-    "nom": "",
-    "chapitre":1,
-    "score":0,
-    "suspects_identifies": [],
-    "indices_trouves": [],
-}
 def titre():
     print("-----------------------------------------------------------------------------------------------------------------------------------------------------")
     time.sleep(0.5)
@@ -39,10 +32,20 @@ def titre():
     print("-----------------------------------------------------------------------------------------------------------------------------------------------------")
 
 def main():
-    detective["nom"] = input("Choisissez votre nom de détective: ")
-    while detective["nom"] == "":
+    nom = input("Choisissez votre nom de détective: ")
+    while nom == "":
         print("Votre nom doit contenir au moins 1 caractère.")
-        detective["nom"] = input("Choisissez votre nom de détective: ")
+        nom = input("Choisissez votre nom de détective: ")
+    detective = {
+        "nom": nom,
+        "chapitre": 1,
+        "score": 0,
+        "suspects_identifies": [],
+        "indices_trouves": [],
+    }
     titre()
     time.sleep(3)
-    print("Vous êtes donc en charge de cette enquête, détective " + str(detective["nom"]) + " !")
+    print("Vous êtes donc en charge de cette enquête, détective " + nom + " !")
+
+if __name__ == "__main__":
+    main()
