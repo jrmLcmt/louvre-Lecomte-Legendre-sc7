@@ -46,5 +46,3 @@ def main():
     titre()
     time.sleep(3)
     print("Vous êtes donc en charge de cette enquête, détective " + str(detective["nom"]) + " !")
-
-main()
