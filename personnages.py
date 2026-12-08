@@ -12,7 +12,7 @@ def _lire_personnages(nom_fichier) :
 
 VISITEURS = _lire_personnages("visiteurs.json")
 EMPLOYES = _lire_personnages("employes.json")
-
+print(VISITEURS)
 CODES={}
 for i in VISITEURS :
      CODES[i[0]]=i[1]
