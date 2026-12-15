@@ -45,6 +45,7 @@ def main():
     titre()
     time.sleep(3)
     print("Vous êtes donc en charge de cette enquête, détective " + nom + " !")
+    return detective
 
 if __name__ == "__main__":
-    main()
+    detective=main()
