@@ -24,19 +24,20 @@ def _normaliser(texte) :
     return texte_normalise
 
 def enigme_logique(detective) :
-    print("| énigme E01 : trouver code de la salle des caméras. (3 essais) ")
+    enigme1 = _charger_enigme("E01")
+    print("| énigme {} : {}. (3 essais) ".format(enigme1["id"], enigme1["titre"]))
     time.sleep(0.3)
     print("| La salle des caméras est vérouillée par un cadenas à trois chiffres !")
     time.sleep(0.3)
-    print("| Le technicien a laissé une note : « Le code d'accès est le nombre de lettres de GALERIE D'APOLLON (sans espace ni apostrophe), suivi du nombre de pièces dérobées ».")
+    print("| {}".format(enigme1["question"]))
     tentative=3
-    essai =int(input("| code d'accès : "))
+    essai =input("| code d'accès : ")
     tentative-=1
-    while tentative>0 and essai!=154 :
+    while tentative>0 and essai!=enigme1["reponse"] :
         print("| Mauvaise réponse, il vous reste {} tentatives !".format(tentative))
-        essai=int(input("| code d'accès : "))
+        essai=input("| code d'accès : ")
         tentative-=1
-    if essai==154 :
+    if essai==enigme1["reponse"] :
         print("| Bonne réponse ! Vous gagnez 10 points !")
         detective["score"]+=10
         return True
@@ -50,18 +51,19 @@ def enigme_logique(detective) :
         return False
 
 def mots_cles(detective) :
-    print("| énigme E02 : Mot-clé du registre de nuit. (3 essais) ")
+    enigme2 = _charger_enigme("E02")
+    print("| énigme {} : {}. (3 essais) ".format(enigme2["id"], enigme2["titre"]))
     time.sleep(0.3)
     print("| Vous consultez le registre de la clé USB et ce registre s'affiche : ")
     time.sleep(0.3)
-    print("| 23:41 porte B — passage réserves. 23:47 couloir sud — aller réserves. 23:55 retour réserves. 00:03 réserves nord — contrôle. 00:12 réserves : rien à signaler. ")
+    print("| {}".format(enigme2["texte"]))
     time.sleep(0.3)
     print("| Vous remarquez qu'un mot revient souvent. Indiquez lequel :")
     tentative = 3
     essai = input("| mot-clé : ")
     essai=_normaliser(essai)
     tentative -= 1
-    while tentative > 0 and essai != "reserves":
+    while tentative > 0 and essai != _normaliser(enigme2["reponse"]):
         if detective["score"]>=2 :
             detective["score"]-=2
         else :
@@ -70,12 +72,45 @@ def mots_cles(detective) :
         essai = input("| mot-clé : ")
         essai = _normaliser(essai)
         tentative -= 1
-    if essai == "reserves":
+    if essai == _normaliser(enigme2["reponse"]):
         print("| Bonne réponse ! Vous gagnez 10 points !")
         detective["score"] += 10
         return True
     else:
-        print("| Perdu ! Le mot clé était : réserves")
+        print("| Perdu ! Le mot clé était : {}".format(enigme2["reponse"]))
         return False
 
-
+def incoherence(detective, verite) :
+    enigme3 = _charger_enigme("E03")
+    dico_enigme={}
+    for version in enigme3["versions"]:
+        if version["type"] == verite["type_affaire"] :
+            dico_enigme = version
+    if dico_enigme ==  {} :
+        return False
+    print("| énigme {} : {}; (3 essais) ".format(enigme3["id"], enigme3["titre"]))
+    time.sleep(0.3)
+    print("| {}".format(dico_enigme["question"]))
+    print("| identifiez l'incohérence parmi les éléments proposés :")
+    time.sleep(0.3)
+    for i in dico_enigme["choix"] :
+        print("| {}".format(),"\n")
+        time.sleep(0.2)
+    tentative = 3
+    essai = input("| L'incohérence est dans la phrase : ")
+    while essai not in dico_enigme["choix"].keys() :
+        essai = input("| Votre réponse ne correspond à aucune proposition. L'incohérence est dans la phrase : ")
+    tentative -= 1
+    while tentative > 0 and essai != dico_enigme["bonne_reponse"] :
+        if detective["score"]>=3 :
+            detective["score"]-=3
+        else :
+            detective["score"]=0
+            print("| Mauvaise réponse, vous perdez 3 points, il vous reste {} tentatives !".format(tentative))
+            essai = input("| L'incohérence est dans la phrase : ")
+            while essai not in dico_enigme["choix"].keys():
+                essai = input("| Votre réponse ne correspond à aucune proposition. L'incohérence est dans la phrase : ")
+            tentative -= 1
+        if essai==dico_enigme["bonne_reponse"] :
+            print("| ")
+            #a finir
