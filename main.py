@@ -2,7 +2,6 @@ import time
 
 def titre():
     print("-----------------------------------------------------------------------------------------------------------------------------------------------------")
-    time.sleep(0.5)
     print("|  Paris, une nuit de mars. Quatre bijoux majeurs disparaissent de la Galerie d'Apollon du Louvre :                                                 |")
     time.sleep(0.5)
     print("|   - le Collier de la Reine                                                                                                                        |")
@@ -13,7 +12,7 @@ def titre():
     time.sleep(0.5)
     print("|   - le Bracelet de l'Impératrice                                                                                                                  |")
     time.sleep(0.5)
-    print("|  Un appel du musée vous confie la mission de résoudre l’affaire. À vous de jouer, Détective ! Entrez votre nom pour commencer l’enquête.          |")
+    print("|  Un appel du musée vous confie la mission de résoudre l’affaire. À vous de jouer, Détective !                                                     |")
     time.sleep(0.5)
     print("|  Cette enquête se déroule sous forme de chapitres :                                                                                               |")
     time.sleep(0.5)

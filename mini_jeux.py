@@ -23,11 +23,13 @@ def _normaliser(texte) :
     return texte_normalise
 
 def enigme_logique(detective) :
-    print("énigme E01 : trouver code de la salle des caméras : ")
-    print(" Le code d'accès est le nombre de lettres de GALERIE D'APOLLON (sans espace ni apostrophe), suivi du nombre de pièces dérobées.")
-    tentative=1
+    print("| énigme E01 : trouver code de la salle des caméras : ")
+    print("| Le code d'accès est le nombre de lettres de GALERIE D'APOLLON (sans espace ni apostrophe), suivi du nombre de pièces dérobées.")
+    tentative=3
     essai =int(input("code d'accès : "))
-    while tentative<=3 and essai!=code :
+    tentative-=1
+    while tentative>0 and essai!=154 :
         print("Mauvaise réponse, il vous reste {} tentatives !".format(tentative))
         essai=int(input("code d'accès : "))
-        #à finir
+        tentative-=1
+    #à finir
