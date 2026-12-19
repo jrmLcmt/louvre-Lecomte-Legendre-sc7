@@ -6,6 +6,7 @@ def _charger_enigme(identifiant) :
     for enigme in enigmes :
         if enigme["id"] == identifiant :
             return enigme
+    return {}
 
 def _normaliser(texte) :
     accents = "àâäáèéêëìíîïòóôöùúûüç"
@@ -27,7 +28,7 @@ def enigme_logique(detective) :
     enigme1 = _charger_enigme("E01")
     print("| énigme {} : {}. (3 essais) ".format(enigme1["id"], enigme1["titre"]))
     time.sleep(0.3)
-    print("| La salle des caméras est vérouillée par un cadenas à trois chiffres !")
+    print("| La salle des caméras est verouillée par un cadenas à trois chiffres !")
     time.sleep(0.3)
     print("| {}".format(enigme1["question"]))
     tentative=3
@@ -54,7 +55,7 @@ def mots_cles(detective) :
     enigme2 = _charger_enigme("E02")
     print("| énigme {} : {}. (3 essais) ".format(enigme2["id"], enigme2["titre"]))
     time.sleep(0.3)
-    print("| Vous consultez le registre de la clé USB et ce registre s'affiche : ")
+    print("| Vous consultez les données de la clé USB et ce registre s'affiche : ")
     time.sleep(0.3)
     print("| {}".format(enigme2["texte"]))
     time.sleep(0.3)
@@ -77,7 +78,11 @@ def mots_cles(detective) :
         detective["score"] += 10
         return True
     else:
-        print("| Perdu ! Le mot clé était : {}".format(enigme2["reponse"]))
+        if detective["score"] >= 2:
+            detective["score"] -= 2
+        else:
+            detective["score"] = 0
+        print("| Perdu ! Vous perdez 2 points. Le mot-clé était : {}".format(enigme2["reponse"]))
         return False
 
 def incoherence(detective, verite) :
