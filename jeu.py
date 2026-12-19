@@ -37,7 +37,8 @@ def _generer_partie() :
     for i in objets :
         prix_vol+=i["valeur_estimee"]
     verite["vol_au_depart"]=prix_vol
+
     ecrire_json(verite, "verite_partie.json")
     return verite
 
-print(_generer_partie())
+def
