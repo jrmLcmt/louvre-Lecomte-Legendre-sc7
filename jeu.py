@@ -1,14 +1,16 @@
-def entrer():
-    entre = input("Appuyez sur Entrée pour conitnuer la partie :")
-
 from personnages import *
 from utils import *
 from indices import *
+from mini_jeux import *
+from enquete import *
+import sauvegarde
 import time
+import random
+
+def entrer():
+    input("Appuyez sur Entrée pour continuer la partie :")
 
 def _generer_partie() :
-    import random
-
     verite={"coupable_principal": None,
             "complice" : None,
             "type_affaire":None,
@@ -111,3 +113,137 @@ def _chapitre1(detective, contexte, verite) :
     detective["chapitre"] = 2
     entrer()
 
+def _chapitre2(detective, contexte, verite):
+    print("-" * 116)
+    print("| {:<112} |".format("CHAPITRE 2 - INSPECTION DE LA SCENE"))
+    print("-" * 116)
+    time.sleep(0.6)
+    print("| Vous commencez votre inspection de la Galerie d'Apollon...")
+    time.sleep(1.5)
+    print("| Vous examinez les différentes vitrines :")
+    objets = charger_fichier("objets_voles.json")
+    for i in objets:
+        print("| La serrure de la vitrine {} présente des micro-rayures récentes.".format(i["vitrine"]))
+        time.sleep(0.5)
+    print("| Vous constatez que le système d'alarme a été neutralisé entre 23h52 et 00h01.")
+    time.sleep(1)
+    _relever_indice(detective, "I01", verite)
+    print("| Indice I01 ajouté à votre dossier !")
+    time.sleep(0.5)
+    print("| Seule une personne connaissant le code de maintenance a pu agir ainsi.")
+    time.sleep(1)
+    print("| Le directeur vous demande de consulter les enregistrements des caméras.")
+    time.sleep(1)
+    print("| Vous vous dirigez vers la salle de vidéosurveillance...")
+    time.sleep(1.5)
+    resultat = enigme_logique(detective)
+    if resultat == True:
+        print("| Le voyant passe au vert et la porte s'ouvre !")
+    else:
+        print("| Malgré votre échec, vous parvenez à accéder à la salle des caméras.")
+    time.sleep(0.5)
+    print("| Vous récupérez les enregistrements de la nuit.")
+    time.sleep(0.5)
+    print("| Leur analyse prendra quelques heures. Les résultats seront disponibles au chapitre 4.")
+    noter_au_journal("Chapitre 2 : Le détective inspecte les vitrines, découvre la neutralisation de l'alarme et récupère les enregistrements des caméras.")
+    detective["chapitre"] = 3
+    entrer()
+
+def _chapitre3(detective, contexte, verite):
+    print("-" * 116)
+    print("| {:<112} |".format("CHAPITRE 3 - INTERROGATOIRES"))
+    print("-" * 116)
+    time.sleep(0.6)
+    print("| Vous décidez d'interroger les personnes présentes au musée durant la nuit.")
+    time.sleep(1)
+    print("| Sept visiteurs étaient présents :")
+    for i in VISITEURS:
+        print("| {} - {} ({})".format(i[0], i[1], i[2]))
+        time.sleep(0.3)
+    print("|")
+    print("| Cinq employés étaient de service :")
+    for i in EMPLOYES:
+        print("| {} - {} ({})".format(i[0], i[1], i[2]))
+        time.sleep(0.3)
+    print("|")
+    print("| Saisissez le code de la personne que vous souhaitez interroger.")
+    print("| Saisissez 'aide' pour afficher les codes disponibles.")
+    print("| Saisissez 'suite' pour terminer les interrogatoires.")
+    choix = ""
+    while choix != "SUITE":
+        choix = input("| Code : ").strip().upper()
+        if choix == "AIDE":
+            print("| Liste des visiteurs :")
+            for i in VISITEURS:
+                print("| {} - {}".format(i[0], i[1]))
+            print("| Liste des employés :")
+            for i in EMPLOYES:
+                print("| {} - {}".format(i[0], i[1]))
+        elif choix == "SUITE":
+            print("| Vous avez terminé les interrogatoires.")
+        elif choix in CODES:
+            interroger(detective, choix, verite, contexte)
+        else:
+            print("| Ce code n'existe pas. Veuillez réessayer.")
+    time.sleep(1)
+    print("| Avant de quitter le musée, un gardien vous remet une clé USB.")
+    time.sleep(1)
+    print("| Cette clé USB contient le registre de présence de la nuit.")
+    _relever_indice(detective, "I03", verite)
+    if "I03" in detective["indices_trouves"]:
+        print("| Indice I03 ajouté à votre dossier !")
+    time.sleep(0.5)
+    resultat = mots_cles(detective)
+    if resultat == True:
+        _relever_indice(detective, "I04", verite)
+        if "I04" in detective["indices_trouves"]:
+            print("| Indice I04 ajouté à votre dossier !")
+    else:
+        print("| Vous n'avez pas réussi à exploiter le registre de nuit.")
+    time.sleep(0.5)
+    if "I05" in choisir_indices(verite["type_affaire"]):
+        print("| En comparant les témoignages, vous remarquez une contradiction.")
+        _relever_indice(detective, "I05", verite)
+        print("| Indice I05 ajouté à votre dossier !")
+    noter_au_journal("Chapitre 3 : Le détective interroge les visiteurs et les employés, puis consulte le registre de nuit.")
+    detective["chapitre"] = 4
+    entrer()
+
+def debuter_enquete(detective):
+    reprise = False
+    if sauvegarde.verifier():
+        print("| Une partie sauvegardée a été détectée.")
+        choix = input("| Souhaitez-vous reprendre cette partie ? (oui/non) : ").strip().lower()
+        while choix != "oui" and choix != "non":
+            choix = input("| Veuillez répondre par oui ou non : ").strip().lower()
+        if choix == "oui":
+            detective, contexte, verite = sauvegarde.charger()
+            reprise = True
+            print("| Votre partie a bien été chargée !")
+            _afficher_etat(detective, verite)
+            entrer()
+    if reprise == False:
+        verite = _generer_partie()
+        contexte = {"interroges": []}
+        detective["chapitre"] = 1
+        detective["score"] = 0
+        detective["suspects_identifies"] = []
+        detective["indices_trouves"] = []
+        with open(chemin("journal_enquete.txt"), "w", encoding="utf-8") as f:
+            f.write("")
+        print("| Une nouvelle enquête débute...")
+        noter_au_journal("Début de l'enquête du détective {}.".format(detective["nom"]))
+        sauvegarde.sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 1:
+        _chapitre1(detective, contexte, verite)
+        sauvegarde.sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 2:
+        _chapitre2(detective, contexte, verite)
+        sauvegarde.sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 3:
+        _chapitre3(detective, contexte, verite)
+        sauvegarde.sauvegarder(detective, contexte, verite)
+    if detective["chapitre"] == 4:
+        print("| Fin de la première partie de l'enquête.")
+        print("| Votre progression a été sauvegardée.")
+        print("| L'enquête reprendra au chapitre 4.")

@@ -2,16 +2,17 @@ import json
 
 
 def _lire_personnages(nom_fichier) :
-    persos = ()
+    tuple = ()
     with open("data/{}".format(nom_fichier), 'r', encoding='utf-8') as f:
         donnees = json.load(f)
         for i in range(len(donnees)) :
             tuple_int = (donnees[i]['code'], donnees[i]['nom'], donnees[i]['role'])
-            persos += (tuple_int,)
-    return persos
+            tuple += (tuple_int,)
+    return tuple
 
 VISITEURS = _lire_personnages("visiteurs.json")
 EMPLOYES = _lire_personnages("employes.json")
+
 CODES={}
 for i in VISITEURS :
      CODES[i[0]]=i[1]
