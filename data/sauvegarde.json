@@ -1,34 +1,36 @@
 {
     "detective": {
         "nom": "jeremy",
-        "chapitre": 1,
-        "score": 0,
+        "chapitre": 3,
+        "score": 10,
         "suspects_identifies": [],
-        "indices_trouves": []
+        "indices_trouves": [
+            "I01"
+        ]
     },
     "contexte": {
         "interroges": []
     },
     "verite": {
-        "coupable_principal": null,
-        "complice": null,
-        "type_affaire": "faux_vol",
+        "coupable_principal": "V04",
+        "complice": "E05",
+        "type_affaire": "voleur_complice",
         "innocente": null,
         "vol_au_depart": 20600000,
         "scores_de_base": {
-            "V01": 29,
-            "V02": 19,
-            "V03": 16,
-            "V04": 22,
-            "V05": 7,
-            "V06": 16,
-            "V07": 20,
-            "E01": 16,
-            "E02": 10,
-            "E03": 23,
-            "E04": 30,
-            "E05": 29
+            "V01": 16,
+            "V02": 18,
+            "V03": 22,
+            "V04": 8,
+            "V05": 11,
+            "V06": 25,
+            "V07": 12,
+            "E01": 8,
+            "E02": 25,
+            "E03": 6,
+            "E04": 7,
+            "E05": 6
         }
     },
-    "sauvegarde_le": "23/12/2026 14:26:15"
+    "sauvegarde_le": "26/12/2026 21:36:23"
 }

@@ -32,9 +32,7 @@ def interroger(detective,code,verite,contexte):
                 else:
                     attitude = "nerveux"
             print("----------------------------------------")
-            print("Nom :", nom)
-            print("Catégorie :", categorie)
-            print("Rôle :", role)
+            print("| Vous interrogez un {} : {} - {} ".format(categorie,nom,role))
             print("Témoignage :", temoignage)
             print("Micro-attitude :", attitude)
             print("----------------------------------------")

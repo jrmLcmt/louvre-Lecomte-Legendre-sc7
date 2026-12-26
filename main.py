@@ -1,5 +1,4 @@
 import time
-from utils import *
 from jeu import debuter_enquete
 
 def titre():
@@ -11,7 +10,7 @@ def titre():
     time.sleep(0.5)
     print("-" * 116)
     time.sleep(0.5)
-    print("Il est 8H05, vous venez de vous réveiller. * le téléphone sonne * ")
+    print("Il est 8 H 05, vous venez de vous réveiller. * le téléphone sonne * ")
     time.sleep(1.6)
     print("Vous décrochez...")
     time.sleep(1.6)

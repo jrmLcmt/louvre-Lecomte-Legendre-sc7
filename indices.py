@@ -1,5 +1,6 @@
 from utils import charger_fichier, trier
 from personnages import VISITEURS, CODES
+import time
 
 def choisir_indices(type_affaire):
     if type_affaire == "faux_vol":
@@ -87,15 +88,17 @@ def afficher_cartes(detective, verite):
         print("Aucun indice trouvé.")
     else:
         for carte in cartes:
-            print("----------------------------------------")
-            print("Indice :", carte["id"])
-            print("Titre :", carte["titre"])
-            print("Description :", carte["texte"])
-            print("----------------------------------------")
+            print("-" * 116)
+            print("| Indice :", carte["id"])
+            print("| Titre :", carte["titre"])
+            print("| Description :", carte["texte"])
+            print("-" * 116)
+            time.sleep(2)
 
 def afficher_scores(scores):
     classement = trier(scores)
     for i in classement:
         nom = CODES[i[0]]
         score = i[1]
-        print(nom, ":", str(score) + "/100")
+        print("| ",i[0]," - ",nom, " : ", str(score) + "/100")
+        time.sleep(1)

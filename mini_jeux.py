@@ -28,10 +28,10 @@ def _normaliser(texte) :
 def enigme_logique(detective) :
     enigme1 = _charger_enigme("E01")
     print("-" * 116)
-    print("| {:^114} |".format("ENIGME {} : {}. (3 essais) ".format(enigme1["id"], enigme1["titre"])))
+    print("| {:^112} |".format("ENIGME {} : {}. (3 essais) ".format(enigme1["id"], enigme1["titre"])))
     print("-" * 116)
     time.sleep(0.6)
-    print("| La salle des caméras est verouillée par un cadenas à trois chiffres ! : ??? ")
+    print("| La salle des caméras est verrouillée par un cadenas à trois chiffres ! : ??? ")
     time.sleep(0.3)
     print("| {}".format(enigme1["question"]))
     tentative=3
@@ -60,7 +60,7 @@ def enigme_logique(detective) :
 def mots_cles(detective) :
     enigme2 = _charger_enigme("E02")
     print("-" * 116)
-    print("| {:^114} |".format("ENIGME {} : {}. (3 essais) ".format(enigme2["id"], enigme2["titre"])))
+    print("| {:^112} |".format("ENIGME {} : {}. (3 essais) ".format(enigme2["id"], enigme2["titre"])))
     print("-" * 116)
     time.sleep(0.6)
     print("| Vous consultez les données de la clé USB et ce registre s'affiche : ")
@@ -102,7 +102,7 @@ def incoherence(detective, verite) :
     if dico_enigme ==  {} :
         return False
     print("-" * 116)
-    print("| {:^114} |".format("ENIGME {} : {}. (3 essais) ".format(enigme3["id"], enigme3["titre"])))
+    print("| {:^112} |".format("ENIGME {} : {}. (3 essais) ".format(enigme3["id"], enigme3["titre"])))
     print("-" * 116)
     time.sleep(0.3)
     print("| {}".format(dico_enigme["question"]))
@@ -149,7 +149,7 @@ def horaires(detective) :
     print("| {:^112} |".format("ENIGME {} : {}. (3 essais) ".format(enigme4["id"], enigme4["titre"])))
     print("-" * 116)
     time.sleep(0.6)
-    print("| La logique et la déduction sont des qualités importantes pour un bon détéctive.")
+    print("| La logique et la déduction sont des qualités importantes pour un bon détective.")
     print("| Retrouvez l'ordre de déroulement des événements suivants : ")
     time.sleep(0.8)
     affiches={}
@@ -183,13 +183,13 @@ def horaires(detective) :
             if affiches[int(i)] == n+1 :
                 n+=1
         if n==len(affiches) :
-            print("| Bonne réponse ! Vous gagnez 10 points !")
+            print("| Bonne réponse, vous avez retrouvé la bonne chronologie ! Vous gagnez 10 points !")
             detective["score"] += 10
             return True
         else :
             tentative -= 1
             if tentative != 0:
-                print("|Mauvaise réponse, vous perdez 3 points, il vous reste {} tentatives !".format(tentative))
+                print("| Mauvaise réponse, vous perdez 3 points, il vous reste {} tentatives !".format(tentative))
             if detective["score"] >= 3:
                 detective["score"] -= 3
             else:
