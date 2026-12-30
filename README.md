@@ -25,7 +25,7 @@ Génération aléatoire de quatre types d'affaires.
 
 Sept visiteurs et cinq employés pouvant être interrogés.
 
-Témoignages adaptés au scénario et micro-attitudes aléatoires.
+Témoignages adaptés au scénario et micro-attitudes aléatoires avec 4 mini-jeux (bonus) qui se lancent aléatoirement chacun avant le témoignage d'un personnage différent à chaque partie.
 
 Découverte et analyse d'indices, avec scores de suspicion.
 
