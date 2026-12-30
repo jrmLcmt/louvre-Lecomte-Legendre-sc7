@@ -168,6 +168,7 @@ def _chapitre3(detective, contexte, verite):
         time.sleep(0.2)
     print(" ")
     print("| {:<114} |".format("5 employés étaient de service :"))
+    print(" ")
     for i in EMPLOYES:
         print("| {:<114} |".format("# {} - {} ({})".format(i[0], i[1], i[2])))
         time.sleep(0.2)
@@ -188,7 +189,7 @@ def _chapitre3(detective, contexte, verite):
         elif choix == "SUITE":
             print("| {:<114} |".format("Vous avez terminé les interrogatoires."))
         elif choix in CODES:
-            interroger(detective, choix, verite, contexte)
+            interroger(detective, choix, verite, contexte,mini_jeux)
         else:
             print("| {:<114} |".format("Ce code n'existe pas. Veuillez réessayer."))
     time.sleep(1.5)

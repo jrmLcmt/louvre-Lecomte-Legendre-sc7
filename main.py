@@ -1,6 +1,7 @@
 import time
 from jeu import debuter_enquete
 
+
 def titre():
     print(" {:^114} ".format("FLASH INFO"))
     print("-" * 116)
